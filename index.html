@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retrospectiva Tecnologia 2026</title>
+<meta name="claude:search" content="Retrospectiva anual da Tecnologia em 2026 para toda a empresa, contada em stories que avançam sozinhos, no estilo dos resumos de fim de ano dos apps de música. A pessoa toca nas laterais, desliza ou usa as setas para passar por 28 cards com iniciativas, funcionalidades e as principais melhorias de Engenharia de Soluções, Governança de TI, Dados e Operações e Serviços de TI, com o antes e o agora de cada uma, e pode compartilhar o link por QR code. Pôsteres em cores chapadas, números grandes e ilustrações de apps, boletos, contratos e painéis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;800;900&family=Space+Grotesk:wght@700&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE occasion: the Technology year told to the whole company as tap-through stories, festive, plain-spoken and exact
+   IDEA a deck of poster cards printed in flat spot inks; every small block drawn is one real delivery
+   PICTURE one big graphic per story: cards spelling 2026, a queue ticket, unit stacks, phones, a payment card, a boleto, contracts, a keypad
+   COLOUR vermilion, ultramarine, deep teal, lemon and rose as full-bleed grounds, ink #141414 and white; the page ground takes the card's tint
+   TYPE Sofia Sans Condensed 800/900 for figures and titles + Instrument Sans for text
+   LAYOUT laptop: one 9:16 card centred between round arrows; phone: the card fills the screen and its sides are tap zones */
+:root{color-scheme:light dark;--bg:light-dark(#ece8e1,#0d0d0e);--ink:light-dark(#141414,#f2efe9);--ver:#ff4a1c;--ult:#2a3be8;--tea:#0b5d63;--lem:#ffe14a;--ros:#ffb3c8;--blk:#141414;--wht:#fff;--dsp:"Sofia Sans Condensed","Arial Narrow","Roboto Condensed",sans-serif;--txt:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:color-mix(in oklab,var(--cc,#ff4a1c) 26%,var(--bg));color:var(--ink);font:16px/1.45 var(--txt);overflow:hidden;transition:background-color .6s}
+h1,h2,p,ul,ol,dl{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="car" viewBox="0 0 48 26"><path fill="currentColor" d="M5 18v-3.2c0-1.9 1.2-3.1 3.2-3.6l5.6-5.7C15 4.3 16.4 3.6 18 3.6h11.6c1.6 0 3 .6 4.1 1.8l5 5.6c3 .4 5.3 1.6 5.3 3.9V18z"/><circle cx="14" cy="20" r="4.4" fill="currentColor" stroke="#fff" stroke-width="2"/><circle cx="35" cy="20" r="4.4" fill="currentColor" stroke="#fff" stroke-width="2"/></symbol></svg>
+<style>
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:24px;padding:16px}
+.ph{position:relative;flex:none;height:min(100%,920px);aspect-ratio:9/16;max-width:100%;border-radius:22px;overflow:hidden;background:var(--blk);container-type:size;box-shadow:0 0 0 1px color-mix(in oklab,var(--ink) 16%,transparent);--u:min(1cqw,.5625cqh);--f1:calc(30*var(--u));--f2:clamp(25px,calc(8.4*var(--u)),44px);--f3:clamp(14.5px,calc(3.95*var(--u)),16.5px);--f4:clamp(13px,calc(3.3*var(--u)),14px);--pad:max(16px,calc(6*var(--u)))}
+.side{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.side:hover{transform:scale(1.07)}
+.side:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:759px){.side{display:none}}
+@media (max-width:560px){.stage{padding:0}.ph{height:100%;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}}
+.tr{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.tr::-webkit-scrollbar{display:none}
+.cd{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:calc(3.2*var(--u));padding:74px var(--pad) var(--pad);background:var(--g);color:var(--t)}
+.gv{--g:var(--ver);--t:var(--blk)}
+.gu{--g:var(--ult);--t:var(--wht)}
+.ge{--g:var(--tea);--t:var(--wht)}
+.gl{--g:var(--lem);--t:var(--blk)}
+.gr{--g:var(--ros);--t:var(--blk)}
+.gk{--g:var(--blk);--t:var(--wht)}
+.gw{--g:var(--wht);--t:var(--blk)}
+.cd h1,.cd h2{font:800 var(--f2)/1.02 var(--dsp);letter-spacing:-.01em;text-wrap:balance}
+.cd p,.cd li{font-size:var(--f3);line-height:1.36;text-wrap:pretty}
+.cd .sm{font-size:var(--f4);line-height:1.35}
+.hero{display:block;font:900 var(--f1)/.8 var(--dsp);letter-spacing:-.01em}
+[data-n]{font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(3.4*var(--u));align-items:end}
+.fig{flex:1 1 0;min-height:0;position:relative}
+.ls{list-style:none;padding:0;display:grid;gap:calc(1.8*var(--u))}
+.ls li{position:relative;padding-left:22px}
+.ls li::before{content:"";position:absolute;left:1px;top:.3em;width:10px;height:13px;border-radius:2px;background:currentColor}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--o,transparent)}
+.ab{display:grid;gap:calc(1.8*var(--u))}
+.ab>div{display:grid;grid-template-columns:calc(13*var(--u)) minmax(0,1fr);gap:calc(2.6*var(--u));border-top:1.5px solid currentColor;padding-top:calc(1.5*var(--u))}
+.ab dt{font:800 var(--f3)/1.36 var(--dsp)}
+.ab dd{margin:0;font-size:var(--f3);line-height:1.36}
+.pf,.df{display:grid;place-items:center;container-type:size}
+.phone{height:96cqh;max-width:72cqw;aspect-ratio:9/18.5;padding:1.8cqh;border-radius:6.4cqh;background:var(--blk);box-shadow:9px 11px 0 rgba(0,0,0,.2);transform:rotate(-4deg);transition:transform .8s cubic-bezier(.2,.9,.25,1.1),opacity .4s}
+.scr{height:100%;display:flex;flex-direction:column;gap:2.6cqh;padding:5.4cqh 3.6cqh 3.6cqh;border-radius:4.8cqh;background:var(--wht);color:var(--blk);font:600 max(12px,3.8cqh)/1.2 var(--txt);overflow:hidden}
+.doc{width:min(80cqw,76cqh);display:flex;flex-direction:column;gap:3cqh;padding:5.4cqh;border-radius:2.6cqh;background:var(--wht);color:var(--blk);box-shadow:inset 0 0 0 1.5px rgba(20,20,20,.12),9px 11px 0 rgba(20,20,20,.18);transform:rotate(-3deg);font:600 max(12px,3.9cqh)/1.25 var(--txt);transition:transform .8s cubic-bezier(.2,.9,.25,1.1),opacity .4s}
+.scr .pt,.doc .pt{font:800 max(15px,5.6cqh)/1.05 var(--dsp)}
+.ln{display:block;flex:none;height:2.2cqh;width:var(--w,100%);border-radius:99px;background:#e2e4ea}
+.js .cd:not(.on) .phone,.js .cd:not(.on) .doc{opacity:0;transform:translateY(16%) rotate(5deg)}
+.rv{transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*1ms)}
+.js .cd:not(.on) .rv{opacity:0;transform:translateY(22px)}
+.un{display:block;transition:transform .55s cubic-bezier(.3,1.3,.5,1),opacity .25s;transition-delay:calc(var(--i,0)*var(--st,10ms))}
+.hud{position:absolute;inset:0 0 auto;z-index:2;padding:10px 8px 0 14px;color:var(--blk);pointer-events:none;transition:color .3s}
+.ph[data-tone=dark] .hud{color:var(--wht)}
+.bars{display:flex;gap:3px;margin-right:6px}
+.bars span{flex:1;height:3px;border-radius:2px;background:color-mix(in oklab,currentColor 30%,transparent);overflow:hidden}
+.bars b{display:block;height:100%;background:currentColor;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.hrow{display:flex;align-items:center;margin-top:5px}
+.brand{display:flex;align-items:center;margin-right:auto}
+.marca{font:700 17px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.marca span{opacity:.72}
+@media (max-width:560px){.marca{font-size:15px}}
+.hb{pointer-events:auto;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.hb:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+@media (min-width:760px){.hb.nv{display:none}}
+</style>
+<div class="stage">
+<button class="side" id="prev" aria-label="Card anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="ph" id="ph" role="region" aria-roledescription="carrossel" aria-label="Retrospectiva 2026 da Tecnologia" data-tone="light">
+<div class="hud">
+<div class="bars" id="bars"></div>
+<div class="hrow">
+<span class="brand"><span class="marca">Prime<span>Tech</span> 2026</span></span>
+<button class="hb nv" id="hprev" aria-label="Card anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="hb" id="share" aria-label="Compartilhar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+<button class="hb" id="pb" aria-label="Pausar"></button>
+<button class="hb nv" id="hnext" aria-label="Próximo card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</div>
+<div class="tr" id="tr">
+
+<style>
+.deal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(3.4*var(--u));padding:calc(1*var(--u)) calc(2.4*var(--u)) calc(2*var(--u))}
+.deal i{container-type:size;display:grid;place-items:center;border-radius:calc(2.6*var(--u));background:var(--c);color:var(--k);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.14),7px 9px 0 rgba(0,0,0,.18);transform:rotate(var(--r));transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .35s;transition-delay:calc(var(--i)*130ms)}
+.deal span{font:900 min(88cqh,150cqw)/.74 var(--dsp);transform:translateY(5cqh)}
+.js .c1:not(.on) .deal i{opacity:0;transform:translateY(-50%) rotate(calc(var(--r)*-3))}
+</style>
+<section class="cd gv c1" data-t="6" data-tone="light" aria-label="Capa">
+<div class="fig deal" role="img" aria-label="2026"><i style="--c:var(--ult);--k:var(--wht);--r:-5deg;--i:0"><span>2</span></i><i style="--c:var(--tea);--k:var(--wht);--r:3deg;--i:1"><span>0</span></i><i style="--c:var(--lem);--k:var(--blk);--r:4deg;--i:2"><span>2</span></i><i style="--c:var(--ros);--k:var(--blk);--r:-3deg;--i:3"><span>6</span></i></div>
+<h1 class="rv" style="--d:550">O ano da Tecnologia em entregas</h1>
+<p class="rv" style="--d:700">Tudo o que a Tecnologia entregou para a empresa em 2026, das grandes iniciativas às melhorias do dia a dia.</p>
+<p class="sm rv" style="--d:850">Toque nas laterais, deslize ou use as setas. Números até 7 de dezembro.</p>
+</section>
+
+<style>
+.waf{display:grid;place-content:center}
+.waf>div{display:grid;grid-template-columns:repeat(var(--c,13),var(--s,20px))}
+.waf .un{height:var(--s,20px);border:1.5px solid var(--wht);border-radius:4px;background:var(--blk)}
+.waf .un.ep{background:var(--ver)}
+.js .c2:not(.on) .waf .un{opacity:0;transform:scale(.2)}
+</style>
+<section class="cd gw c2" data-t="9" data-tone="light" aria-label="Entregas do ano">
+<b class="hero rv" data-n="155">155</b>
+<h2 class="rv" style="--d:120">entregas da Tecnologia em 2026</h2>
+<div class="fig waf" id="waf" data-fit="grid" data-k="155" style="--st:5ms" role="img" aria-label="155 blocos: 21 iniciativas e 134 funcionalidades"></div>
+<div class="key sm"><span><i style="--c:var(--ver)"></i>21 iniciativas, os projetos maiores</span><span><i style="--c:var(--blk)"></i>134 funcionalidades, cada recurso novo entregue</span></div>
+</section>
+
+<style>
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;column-gap:4px}
+.mon .col{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:0}
+.mon .mv,.mon .ml{font-size:var(--f4);font-weight:600;text-align:center;line-height:1.1}
+.mon .ms{display:flex;flex-direction:column-reverse;gap:2px}
+.mon .un{height:var(--uh,6px);border-radius:2px;background:color-mix(in oklab,var(--blk) 34%,var(--lem))}
+.mon .hi .un{background:color-mix(in oklab,var(--blk) 68%,var(--lem))}
+.mon .pk .un{background:var(--blk)}
+.mon .brk{grid-column:9/12;grid-row:2;margin-top:6px;padding-top:5px;border-top:2px solid var(--blk);text-align:center;font-size:var(--f4);font-weight:600;line-height:1.2}
+.js .c4:not(.on) .mon .un{opacity:0;transform:translateY(-26px)}
+</style>
+<section class="cd gl c4" data-t="10" data-tone="light" aria-label="Ritmo do ano">
+<h2 class="rv">Outubro e novembro foram os meses com mais entregas</h2>
+<p class="rv" style="--d:120">Foram 31 em cada um. De setembro a novembro saíram 72 das 155.</p>
+<div class="fig mon" id="mon" data-fit="mon" style="--st:6ms" role="img" aria-label="Iniciativas e funcionalidades entregues por mês: janeiro 22, fevereiro 7, março 5, abril 6, maio 20, junho 7, julho 5, agosto 5, setembro 10, outubro 31, novembro 31 e dezembro 6"></div>
+</section>
+
+<style>
+.fr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(2.6*var(--u))}
+.fr>div{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:calc(3.4*var(--u));border-radius:calc(2.4*var(--u));background:var(--c);color:var(--k)}
+.fr strong{font-size:var(--f4);line-height:1.2}
+.fr b{display:block;font:900 calc(16*var(--u))/.82 var(--dsp)}
+.fr span{display:block;margin-top:6px;font-size:var(--f4);line-height:1.25}
+</style>
+<section class="cd gw c5" data-t="9" data-tone="light" aria-label="As quatro frentes">
+<h2 class="rv">Quatro frentes fizeram esse ano</h2>
+<div class="fig fr">
+<div class="rv" style="--c:var(--ult);--k:var(--wht);--d:150"><strong>Engenharia de Soluções</strong><div><b data-n="147">147</b><span>iniciativas e funcionalidades</span></div></div>
+<div class="rv" style="--c:var(--tea);--k:var(--wht);--d:300"><strong>Governança de TI</strong><div><b data-n="75">75</b><span>entregas em processos, controles e painéis</span></div></div>
+<div class="rv" style="--c:var(--lem);--k:var(--blk);--d:450"><strong>Dados</strong><div><b data-n="709">709</b><span>pedidos de dados atendidos</span></div></div>
+<div class="rv" style="--c:var(--ros);--k:var(--blk);--d:600"><strong>Operações e Serviços de TI</strong><div><b data-n="650">650</b><span>computadores protegidos 24 horas</span></div></div>
+</div>
+<p class="rv" style="--d:750">Cada frente mede o trabalho do seu jeito. Agora, uma de cada vez.</p>
+</section>
+
+<style>
+.et{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(2.6*var(--u))}
+.et>div{display:flex;flex-direction:column;justify-content:flex-end;padding:calc(3.4*var(--u));border-radius:calc(2.4*var(--u));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.et .t1{grid-row:span 2;background:var(--wht);color:var(--ult);box-shadow:none;justify-content:space-between;gap:12px}
+.ug{flex:1 1 0;min-height:0;display:grid;place-content:start}
+.ug>div{display:grid;grid-template-columns:repeat(var(--c,10),var(--s,10px))}
+.ug .un{height:var(--s,10px);border:1.5px solid var(--wht);border-radius:3px;background:var(--ult)}
+.js .c6:not(.on) .ug .un{opacity:0;transform:scale(.3)}
+.et b{display:block;font:900 calc(15*var(--u))/.82 var(--dsp)}
+.et .t1 b{font-size:calc(20*var(--u))}
+.et span{display:block;margin-top:8px;font-size:var(--f3);line-height:1.2}
+</style>
+<section class="cd gu c6" data-t="9" data-tone="dark" aria-label="Engenharia de Soluções em números">
+<h2>Engenharia de Soluções</h2>
+<p>O time que constrói e evolui os sistemas da empresa.</p>
+<div class="fig et">
+<div class="t1 rv" style="--d:100"><div class="ug" id="ug" data-fit="grid" data-k="126" style="--st:6ms" role="img" aria-label="126 blocos, um por funcionalidade"></div><div><b data-n="126">126</b><span>funcionalidades</span></div></div>
+<div class="rv" style="--d:250;grid-row:span 2"><b data-n="21">21</b><span>iniciativas</span></div>
+</div>
+<p class="sm">Por trás disso, 1.214 histórias de usuário, as partes menores em que cada funcionalidade é dividida, e 791 correções nos sistemas.</p>
+</section>
+
+<style>
+.tms{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:space-between}
+.tms li{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:calc(3*var(--u));border-top:1.5px solid #dfe2ea;padding-top:calc(1.6*var(--u))}
+.tms li::before{content:"";grid-row:span 2;width:14px;height:18px;margin-top:4px;border-radius:3px;background:var(--ult)}
+.tms strong{font:800 clamp(22px,calc(7*var(--u)),36px)/1.05 var(--dsp);color:var(--ult)}
+.tms span{margin-top:4px;font-size:var(--f4);line-height:1.3}
+</style>
+<section class="cd gw c7" data-t="11" data-tone="light" aria-label="Times de Engenharia">
+<h2 class="rv">Os times por trás das entregas</h2>
+<ul class="fig tms">
+<li class="rv" style="--d:100"><strong>Squad Apps</strong><span>Novo app do consultor e cupons gerados pelo app</span></li>
+<li class="rv" style="--d:160"><strong>Squad Comercial</strong><span>Cupons, descontos com regra e termos de expansão</span></li>
+<li class="rv" style="--d:220"><strong>Squad Contratação e Cadastro</strong><span>Boleto agrupado, nova precificação por produto e frotas</span></li>
+<li class="rv" style="--d:280"><strong>Squad Eventos</strong><span>Indenização integral com custas, leilão e dedução da mensalidade automatizados</span></li>
+<li class="rv" style="--d:340"><strong>Squad Financeiro e Contábil</strong><span>Pagamentos mais seguros, Pix e o Evex conectado ao ERP</span></li>
+<li class="rv" style="--d:400"><strong>Squad Tato</strong><span>TatoSync, a plataforma dos prestadores de rastreamento</span></li>
+</ul>
+</section>
+
+<style>
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6cqh}
+.days i,.turn i{display:grid;justify-items:center;gap:.8cqh;padding:1.6cqh 0;border-radius:2cqh;background:#eceef5;font-style:normal}
+.days b{font:800 max(15px,5.4cqh)/1 var(--dsp)}
+.c8 .phone{aspect-ratio:9/16}
+.turn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqh}
+.turn i{border-radius:99px;padding:1.8cqh 0;font-size:max(11px,3.3cqh);white-space:nowrap}
+.days .sel,.turn .sel{background:var(--ult);color:var(--wht)}
+.near{display:flex;align-items:center;gap:2.4cqh;padding:2.2cqh;border-radius:2cqh;box-shadow:inset 0 0 0 1.5px #dcdfe7}
+.near i{flex:none;width:3.8cqh;height:3.8cqh;border-radius:50% 50% 50% 0;background:var(--ver);transform:rotate(-45deg)}
+.okb{margin-top:auto;padding:2.4cqh;border-radius:99px;background:var(--blk);color:var(--wht);text-align:center}
+</style>
+<section class="cd gu c8" data-t="12" data-tone="dark" aria-label="Agendamento pelo app">
+<div class="fig pf" aria-hidden="true"><div class="phone"><div class="scr"><b class="pt">Agendar instalação</b><span>Escolha o dia</span><div class="days"><i>seg<b>14</b></i><i>ter<b>15</b></i><i class="sel">qua<b>16</b></i><i>qui<b>17</b></i></div><span>Escolha o turno</span><div class="turn"><i>Manhã</i><i class="sel">Tarde</i><i>Noite</i></div><div class="near"><i></i>Prestador mais próximo</div><b class="okb">Confirmar</b></div></div></div>
+<h2 class="rv">O associado agenda a instalação do rastreador pelo app</h2>
+<dl class="ab">
+<div class="rv" style="--d:150"><dt>Antes</dt><dd>a equipe de rastreamento ligava para o associado e para o prestador até achar um horário livre.</dd></div>
+<div class="rv" style="--d:300"><dt>Agora</dt><dd>o associado escolhe o dia e o turno no app, com a agenda real dos prestadores mais próximos.</dd></div>
+</dl>
+<p class="sm">Primeira fase: instalação padrão de carros e motos em Minas Gerais.</p>
+</section>
+
+<style>
+.stp{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.stp::before{content:"";position:absolute;left:calc(2cqh - 1px);top:2cqh;bottom:2cqh;width:2px;background:#d5d8e0}
+.stp li{position:relative;padding-left:7cqh;color:#6f7480;font-size:max(12px,3.9cqh);line-height:4cqh}
+.stp li::before{content:"";position:absolute;left:0;top:0;width:4cqh;height:4cqh;border-radius:50%;background:var(--wht);box-shadow:inset 0 0 0 2px #c5c9d2}
+.stp .d{color:var(--blk)}
+.stp .d::before{background:var(--ult);box-shadow:none}
+.stp .c{color:var(--blk);font-weight:700}
+.stp .c::before{box-shadow:inset 0 0 0 1.2cqh var(--ver)}
+</style>
+<section class="cd gw c9" data-t="11" data-tone="light" aria-label="Evento acompanhado pelo app">
+<div class="fig pf" aria-hidden="true"><div class="phone"><div class="scr"><b class="pt">Meu evento</b><ol class="stp"><li class="d">Abertura</li><li class="d">Direcionamento</li><li class="d">Análise</li><li class="c">Autorizado</li><li>Ressarcimento ou acordo</li><li>Finalizado</li></ol></div></div></div>
+<h2 class="rv">O associado acompanha o evento pelo app</h2>
+<dl class="ab">
+<div class="rv" style="--d:150"><dt>Antes</dt><dd>o associado não tinha uma visão completa do andamento do evento.</dd></div>
+<div class="rv" style="--d:300"><dt>Agora</dt><dd>vê cada etapa no app e na web, do direcionamento ao acordo ou ressarcimento, e resolve pendências por lá.</dd></div>
+</dl>
+<p class="sm">Seis funcionalidades entregues, incluindo o fluxo de vidros.</p>
+</section>
+
+<style>
+.pay{display:grid;place-items:center;container-type:size}
+.cc{position:relative;width:min(80cqw,122cqh);aspect-ratio:1.586;container-type:inline-size;transform:rotate(-7deg);transition:transform .8s cubic-bezier(.2,.9,.25,1.1),opacity .4s}
+.cc::before{content:"";position:absolute;inset:0;border-radius:5cqw;background:var(--wht);transform:rotate(12deg) translate(7cqw,-4cqw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.cc>div{position:absolute;inset:0;border-radius:5cqw;background:linear-gradient(140deg,#ff6b3f,#ee3a10);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),9px 11px 0 rgba(0,0,0,.22);padding:7cqw 7.5cqw;display:flex;flex-direction:column;justify-content:space-between;color:var(--blk)}
+.cc .top{display:flex;justify-content:space-between;align-items:center}
+.cc .chip{width:15cqw;aspect-ratio:1.3;border-radius:2.4cqw;background:linear-gradient(135deg,#ffeaa0,#f0c43c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}
+.cc svg{width:10cqw;height:10cqw}
+.cc .num{font:800 7.6cqw/1 var(--dsp);letter-spacing:.04em}
+.cc .nm{font:600 4.6cqw/1 var(--txt);margin-top:2.4cqw}
+.js .c10:not(.on) .cc{opacity:0;transform:translateX(35%) rotate(10deg)}
+</style>
+<section class="cd gu c10" data-t="12" data-tone="dark" aria-label="Pagamentos">
+<div class="fig pay" aria-hidden="true"><div class="cc"><div><div class="top"><i class="chip"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M15.5 2.8a13 13 0 0 1 0 18.4"/></svg></div><div><div class="num">•••• •••• •••• 2026</div><div class="nm">Tecnologia</div></div></div></div></div>
+<h2 class="rv">Cobrança mais segura e com menos perda</h2>
+<ul class="ls">
+<li class="rv" style="--d:150">Pix com baixa automática do pagamento, começando pela adesão da venda direta</li>
+<li class="rv" style="--d:250">Confirmação do banco em toda compra no cartão de crédito (3D Secure), contra fraude</li>
+<li class="rv" style="--d:350">Cartão recusado por um motivo passageiro: o sistema tenta cobrar de novo, uma vez, em até 24 horas</li>
+<li class="rv" style="--d:450">Cobranças Mastercard seguem aprovadas com a nova regra da bandeira, em vigor desde outubro</li>
+<li class="rv" style="--d:550">Cobrança no cartão pela Cielo e integração bancária com o Bradesco</li>
+</ul>
+</section>
+
+<style>
+.bol .dh{display:flex;justify-content:space-between;align-items:baseline;gap:2cqh}
+.veh{list-style:none;margin:0;padding:0;display:grid;gap:1.8cqh}
+.veh li{display:flex;align-items:center;gap:2.4cqh;padding-bottom:1.8cqh;border-bottom:1.5px dashed #d9dce4}
+.veh svg{flex:none;width:9cqh;height:5cqh;color:var(--ult)}
+.bcd{display:block;height:10cqh;background:repeating-linear-gradient(90deg,var(--blk) 0 2px,#0000 2px 4px,var(--blk) 4px 7px,#0000 7px 9px,var(--blk) 9px 10px,#0000 10px 13px,var(--blk) 13px 16px,#0000 16px 18px)}
+</style>
+<section class="cd gw c11" data-t="11" data-tone="light" aria-label="Boleto agrupado">
+<div class="fig df" aria-hidden="true"><div class="doc bol"><div class="dh"><b class="pt">Boleto do grupo</b><span>1 boleto</span></div><ul class="veh"><li><svg viewBox="0 0 48 26"><use href="#car"/></svg>Veículo 1</li><li><svg viewBox="0 0 48 26"><use href="#car"/></svg>Veículo 2</li><li><svg viewBox="0 0 48 26"><use href="#car"/></svg>Veículo 3</li></ul><i class="bcd"></i></div></div>
+<h2 class="rv">Um boleto só para quem tem vários veículos</h2>
+<dl class="ab">
+<div class="rv" style="--d:150"><dt>Antes</dt><dd>cada veículo tinha o seu boleto.</dd></div>
+<div class="rv" style="--d:300"><dt>Agora</dt><dd>os veículos do associado ficam num grupo com um boleto só. Cancelar ou reintegrar um veículo virou um processo único, e o boleto se ajusta sozinho.</dd></div>
+</dl>
+<p class="sm">Seis funcionalidades entregues entre janeiro e setembro.</p>
+</section>
+
+<style>
+.ct .lh{display:flex;align-items:center;gap:2.4cqh;padding-bottom:2.4cqh;border-bottom:1.5px solid #e2e4ea}
+.ct .lg{flex:none;width:7cqh;height:7cqh;border-radius:1.6cqh;background:var(--ult)}
+.ct .hl{background:var(--lem)}
+.ct .sg{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqh;margin-top:1cqh}
+.ct .stamp{padding:1.2cqh 2cqh;border-radius:1.4cqh;box-shadow:inset 0 0 0 2px var(--ult);color:var(--ult);font-style:normal;font-weight:700;font-size:max(12px,3.3cqh);transform:rotate(-6deg)}
+</style>
+<section class="cd gw c13" data-t="12" data-tone="light" aria-label="Contratos automáticos">
+<div class="fig df" aria-hidden="true"><div class="doc ct"><div class="lh"><i class="lg"></i><span class="ln" style="--w:45%"></span></div><b class="pt">Contrato de prestação de serviços</b><span class="ln"></span><span class="ln hl" style="--w:72%"></span><span class="ln"></span><span class="ln hl" style="--w:58%"></span><span class="ln" style="--w:84%"></span><div class="sg"><span class="ln" style="--w:40%"></span><em class="stamp">Gerado pelo sistema</em></div></div></div>
+<h2 class="rv">Contratos que se montam sozinhos</h2>
+<dl class="ab">
+<div class="rv" style="--d:150"><dt>Antes</dt><dd>o RH montava cada contrato de prestador PJ à mão.</dd></div>
+<div class="rv" style="--d:300"><dt>Agora</dt><dd>o EvexPay gera contratos e aditivos a partir de uma planilha, com o timbrado da empresa certa e um painel de vigências. Os termos de expansão também saem de modelos, com assinatura e distrato.</dd></div>
+</dl>
+</section>
+
+<style>
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:2.6cqh}
+.ck li{display:flex;align-items:center;gap:2.6cqh}
+.ck .cb{flex:none;position:relative;width:5cqh;height:5cqh;border-radius:1.2cqh;background:var(--ult)}
+.ck .cb::after{content:"";position:absolute;left:34%;top:16%;width:28%;height:50%;border:solid var(--wht);border-width:0 .9cqh .9cqh 0;transform:rotate(45deg)}
+.ck .lk{padding:2cqh;border-radius:1.8cqh;background:var(--lem);font-weight:700}
+.ck svg{flex:none;width:5cqh;height:5cqh}
+</style>
+<section class="cd gu c14" data-t="11" data-tone="dark" aria-label="Eventos com menos trabalho manual">
+<div class="fig df" aria-hidden="true"><div class="doc"><b class="pt">Checklist de perda total</b><ul class="ck"><li><i class="cb"></i><span class="ln" style="--w:70%"></span></li><li><i class="cb"></i><span class="ln" style="--w:55%"></span></li><li><i class="cb"></i><span class="ln" style="--w:64%"></span></li><li class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Trava de valor antes do envio</li></ul></div></div>
+<h2 class="rv">Evento com menos trabalho manual</h2>
+<ul class="ls">
+<li class="rv" style="--d:150">O checklist de perda total é preenchido automaticamente, com trava de valor antes de seguir para a indenização integral.</li>
+<li class="rv" style="--d:300">Eventos parados por falta de retorno do associado são encerrados por uma rotina, que libera os valores reservados e cancela as ordens de compra no ERP.</li>
+</ul>
+</section>
+
+<style>
+.mx{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:space-between}
+.mx li{border-top:1.5px solid color-mix(in oklab,currentColor 40%,transparent);padding-top:calc(1.3*var(--u));font-size:var(--f4);line-height:1.3}
+.mx strong{display:block;margin-bottom:2px;font:800 var(--f3)/1.15 var(--dsp)}
+</style>
+<style>
+.t1 .phone{aspect-ratio:9/15}
+.ag{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:1cqh;font-size:max(10px,3cqh)}
+.ag span{text-align:center;color:#6f7480}
+.ag em{font-style:normal;align-self:center;color:#6f7480}
+.ag i{height:7cqh;border-radius:1.4cqh;box-shadow:inset 0 0 0 1.5px #dfe2ea}
+.ag .a{background:var(--ult);box-shadow:none}
+.ag .r{background:var(--lem);box-shadow:none}
+.agk{display:flex;flex-wrap:wrap;gap:1cqh 3cqh;font-size:max(10px,3cqh)}
+.nx{margin-top:auto;display:grid;gap:.8cqh;padding:2.4cqh;border-radius:2.4cqh;background:var(--ult);color:var(--wht);font-size:max(11px,3.2cqh)}
+.nx b{font:800 max(14px,4.8cqh)/1.1 var(--dsp)}
+.agk i{display:inline-block;width:2.6cqh;height:2.6cqh;margin-right:1cqh;border-radius:.6cqh;vertical-align:-.3cqh;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--o,transparent)}
+</style>
+<section class="cd gw t1" data-t="12" data-tone="light" aria-label="TatoSync">
+<div class="fig pf" aria-hidden="true"><div class="phone"><div class="scr"><b class="pt">Agenda do prestador</b><div class="ag"><em></em><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><em>Manhã</em><i class="a"></i><i></i><i class="a"></i><i class="r"></i><i></i><em>Tarde</em><i></i><i class="a"></i><i class="a"></i><i></i><i class="a"></i><em>Noite</em><i class="r"></i><i></i><i></i><i class="a"></i><i></i></div><div class="agk"><span><i style="--c:var(--ult)"></i>Instalação</span><span><i style="--c:var(--lem)"></i>Retirada</span><span><i style="--c:transparent;--o:#c5c9d2"></i>Livre</span></div><div class="nx"><span>Próximo serviço</span><b>Instalação</b><span>Quarta, à tarde</span></div></div></div></div>
+<h2 class="rv">TatoSync: a agenda dos prestadores de rastreamento</h2>
+<p class="rv" style="--d:120">O prestador cuida da agenda e dos serviços num só lugar. É dessa agenda que sai o horário que o associado escolhe no app.</p>
+<ul class="ls">
+<li class="rv" style="--d:220">Instalação, retirada e cancelamento de serviços pelo TatoSync</li>
+<li class="rv" style="--d:300">Login simplificado e acesso controlado para cada prestador</li>
+<li class="rv" style="--d:380">Novas empresas parceiras e clientes de fora, como a Loc Agora</li>
+</ul>
+<p class="sm">13 entregas em 2026.</p>
+</section>
+
+<style>
+.cpf{display:grid;place-items:center;container-type:size}
+.cp{position:relative;width:min(78cqw,120cqh);aspect-ratio:2.2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4cqh;padding:0 9cqh 0 10cqh;border-radius:5cqh;background:var(--lem);color:var(--blk);transform:rotate(-6deg);box-shadow:10px 12px 0 rgba(0,0,0,.22);-webkit-mask:radial-gradient(circle at 0 50%,#0000 7cqh,#000 7.2cqh) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 7cqh,#000 7.2cqh) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 7cqh,#000 7.2cqh) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 7cqh,#000 7.2cqh) right/51% 100% no-repeat;transition:transform .8s cubic-bezier(.2,.9,.25,1.1),opacity .4s}
+.cp span{min-width:0;font:800 max(15px,6.6cqh)/1.05 var(--dsp)}
+.cp small{display:block;margin-top:2cqh;font:600 max(12px,3.6cqh)/1.25 var(--txt)}
+.cp b{font:900 24cqh/.8 var(--dsp);padding-left:5cqh;border-left:3px dashed rgba(20,20,20,.35)}
+.js .cu:not(.on) .cp{opacity:0;transform:translateX(30%) rotate(8deg)}
+</style>
+<section class="cd gu cu" data-t="12" data-tone="dark" aria-label="Cupons de desconto">
+<div class="fig cpf" aria-hidden="true"><div class="cp"><span>Cupom de desconto<small>Gerado pelo app do consultor</small></span><b>%</b></div></div>
+<h2 class="rv">Cupons de desconto com regra e orçamento</h2>
+<ul class="ls">
+<li class="rv" style="--d:150">O comercial define as regras e o orçamento dos descontos</li>
+<li class="rv" style="--d:230">O consultor gera e acompanha os cupons pelo app</li>
+<li class="rv" style="--d:310">O cupom vale também para veículo que já está ativo</li>
+<li class="rv" style="--d:390">Importação em massa e relatórios de uso</li>
+</ul>
+<p class="sm">9 entregas em 2026.</p>
+</section>
+
+<style>
+.ap .phone{aspect-ratio:9/16}
+.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8cqh;flex:1}
+.home i{display:flex;flex-direction:column;justify-content:flex-end;gap:1cqh;padding:2cqh;border-radius:2.4cqh;background:#eceef5;font-style:normal;font-size:max(11px,3.3cqh);overflow-wrap:anywhere}
+.home i::before{content:"";width:5cqh;height:5cqh;border-radius:1.4cqh;background:var(--c,var(--ult))}
+.home .hl{background:var(--ult);color:var(--wht)}
+.home .hl::before{background:var(--wht)}
+</style>
+<section class="cd gw ap" data-t="12" data-tone="light" aria-label="Novo app do consultor">
+<div class="fig pf" aria-hidden="true"><div class="phone"><div class="scr"><b class="pt">Olá, consultor</b><div class="home"><i class="hl">Simulação</i><i style="--c:var(--ver)">Adesão</i><i style="--c:var(--tea)">Panfletos</i><i style="--c:var(--lem)">Cupons</i></div></div></div></div>
+<h2 class="rv">Novo app do consultor</h2>
+<p class="rv" style="--d:120">O app foi reconstruído numa plataforma nova, começando pelas telas que o consultor mais usa.</p>
+<ul class="ls">
+<li class="rv" style="--d:220">Página inicial e login novos</li>
+<li class="rv" style="--d:300">Simulação e adesão refeitas</li>
+<li class="rv" style="--d:380">Panfletos para divulgação direto no app</li>
+<li class="rv" style="--d:460">Qualidade e uso acompanhados de perto</li>
+</ul>
+<p class="sm">7 funcionalidades entregues em novembro.</p>
+</section>
+
+<section class="cd gu c15" data-t="14" data-tone="dark" aria-label="Mais entregas de Engenharia">
+<h2 class="rv">Mais entregas que fizeram diferença</h2>
+<ul class="fig mx">
+<li class="rv" style="--d:100"><strong>Evex conectado ao ERP</strong>Assistência 24h, eventos, rastreamento e recorrência passam direto para o ERP Sênior, em 11 entregas.</li>
+<li class="rv" style="--d:160"><strong>Notificações pelo iCarta</strong>Envio de comunicações integrado ao sistema, em 7 entregas.</li>
+<li class="rv" style="--d:220"><strong>Plataforma de assistência da Tato</strong>Base própria, pronta para atender novas seguradoras.</li>
+<li class="rv" style="--d:280"><strong>Desconto do rastreador sem surpresa</strong>O gestor vê antes do fechamento, o consultor contesta pelo sistema e a ajuda de custo vai sozinha para o ERP.</li>
+<li class="rv" style="--d:340"><strong>Prestadores mais bem informados</strong>Status e pagamentos visíveis para o prestador, e reembolso de assistência e rastreamento.</li>
+<li class="rv" style="--d:400"><strong>Novas formas de vender</strong>Venda direta online, cobrança pro rata, cotação para frotas e análise cadastral reformulada.</li>
+</ul>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.tl::before{content:"";position:absolute;left:calc(var(--mw,10)*var(--u) + 6px);top:.6em;bottom:.6em;width:2px;background:color-mix(in oklab,currentColor 35%,transparent)}
+.tl li{display:grid;grid-template-columns:calc(var(--mw,10)*var(--u)) minmax(0,1fr);gap:18px;align-items:baseline;font-size:var(--f4);line-height:1.3}
+.tl b{font:800 var(--f3)/1 var(--dsp)}
+.tl span{position:relative}
+.tl span::before{content:"";position:absolute;left:-16px;top:.42em;width:8px;height:8px;border-radius:50%;background:var(--dot,var(--lem))}
+</style>
+<section class="cd ge c16" data-t="14" data-tone="dark" aria-label="Governança de TI mês a mês">
+<h2>Governança de TI, mês a mês</h2>
+<p class="rv">A área que cuida para que a Tecnologia funcione com disciplina, segurança e conformidade.</p>
+<ol class="fig tl">
+<li class="rv" style="--d:150"><b>jan</b><span>Comunicação padronizada da entrada de novos colaboradores</span></li>
+<li class="rv" style="--d:200"><b>fev</b><span>Incidentes classificados por criticidade e controles de segurança mapeados</span></li>
+<li class="rv" style="--d:250"><b>mar</b><span>Nova assinatura de e-mail e repositório de contratos de tecnologia</span></li>
+<li class="rv" style="--d:300"><b>abr</b><span>TV corporativa no ar e gestão dos pagamentos de tecnologia</span></li>
+<li class="rv" style="--d:350"><b>mai</b><span>Painel de maturidade da governança</span></li>
+<li class="rv" style="--d:400"><b>jun</b><span>Formulário para decidir entre comprar ou desenvolver e procedimento de backup</span></li>
+<li class="rv" style="--d:450"><b>jul</b><span>Norma de gestão de ativos e agente de IA que concilia o orçamento</span></li>
+<li class="rv" style="--d:500"><b>ago</b><span>Painel de orçado x realizado e fluxo próprio para o Suporte de TI</span></li>
+<li class="rv" style="--d:550"><b>set</b><span>Diagnóstico de maturidade COBIT, com relatório e proposta de evolução</span></li>
+<li class="rv" style="--d:600"><b>out</b><span>Registro de mudanças automático e roadmap de Governança de TI publicado</span></li>
+<li class="rv" style="--d:650"><b>nov</b><span>Procedimento de comprar ou desenvolver</span></li>
+</ol>
+</section>
+
+<style>
+.flowf{display:grid;align-content:center}
+.flow{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:var(--f4);font-weight:600;line-height:1.2}
+.flow .ln2{position:absolute;left:16.7%;right:16.7%;top:calc(9*var(--u));height:4px;margin-top:-2px;background:var(--tea)}
+.flow .nd i{position:relative;z-index:1;display:grid;place-items:center;margin:0 auto 10px;width:calc(18*var(--u));height:calc(18*var(--u));border-radius:50%;background:var(--tea);color:var(--wht);box-shadow:inset 0 -5px 0 rgba(0,0,0,.22)}
+.flow .nd svg{width:46%;height:46%}
+.flow .tok{position:absolute;z-index:2;top:50%;left:100%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ver)}
+.js .c17.on .flow .tok{animation:tok 2.4s .6s cubic-bezier(.6,0,.3,1) both}
+@keyframes tok{0%{left:0}45%,55%{left:50%}100%{left:100%}}
+</style>
+<section class="cd gw c17" data-t="11" data-tone="light" aria-label="Gestão de mudanças">
+<h2 class="rv">Mudança nos sistemas só vai ao ar com registro aprovado</h2>
+<div class="fig flowf" aria-hidden="true"><div class="flow rv" style="--d:100"><div class="ln2"><i class="tok"></i></div><div class="nd"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i>Mudança pronta</div><div class="nd"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 12.5l2 2 4-4"/></svg></i>Registro aprovado</div><div class="nd"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V5M7 10l5-5 5 5M5 20h14"/></svg></i>No ar</div></div></div>
+<dl class="ab">
+<div class="rv" style="--d:250"><dt>Antes</dt><dd>o registro da mudança não era obrigatório para publicar.</dd></div>
+<div class="rv" style="--d:400"><dt>Agora</dt><dd>toda publicação passa pela gestão de mudanças, com regras para mudança normal, emergencial e padrão, fluxo automático e painel até na TV corporativa.</dd></div>
+</dl>
+</section>
+
+<style>
+.iaf{display:grid;place-items:center;container-type:size}
+.ed{width:min(88cqw,150cqh);display:flex;flex-direction:column;border-radius:4cqh;background:#0d2e31;box-shadow:10px 12px 0 rgba(0,0,0,.25);overflow:hidden;transform:rotate(-2deg);transition:transform .8s cubic-bezier(.2,.9,.25,1.1),opacity .4s;font:600 max(11px,3.6cqh)/1.2 var(--txt);color:#cfe3e4}
+.ed .bar{display:flex;align-items:center;gap:2cqh;padding:3cqh 4cqh;background:#082224}
+.ed .bar i{width:3cqh;height:3cqh;border-radius:50%;background:#2f5558}
+.ed .bar span{margin-left:2cqh}
+.ed .bd{display:grid;gap:2.6cqh;padding:5cqh 5cqh 6cqh}
+.ed .l{display:flex;gap:2cqh;align-items:center}
+.ed .l em{width:4cqh;font-style:normal;color:#4f7a7d;text-align:right}
+.ed .l i{height:2.8cqh;border-radius:99px;background:var(--c,#2f6a6e)}
+.ed .ai{position:relative;display:grid;gap:2.6cqh;margin:1cqh -2cqh;padding:3.4cqh 2cqh;border-radius:2.4cqh;background:rgba(255,225,74,.14);box-shadow:inset 0 0 0 2px var(--lem)}
+.ed .tag{position:absolute;top:-3cqh;right:3cqh;padding:.8cqh 2.4cqh;border-radius:99px;background:var(--lem);color:var(--blk);font-weight:700}
+.ed .ok{display:flex;align-items:center;gap:2.4cqh;margin:0 4cqh 5cqh;padding:2.6cqh 3cqh;border-radius:3cqh;background:var(--wht);color:var(--blk)}
+.ed .ok svg{flex:none;width:9cqh;height:9cqh}
+.ed .ok span{flex:1;min-width:0}
+.ed .ok b{display:block;white-space:nowrap;font:800 max(13px,4.6cqh)/1.1 var(--dsp)}
+.ed .ok small{display:block;margin-top:.6cqh;font:600 max(11px,3.2cqh)/1.2 var(--txt);color:#5d6470}
+.ed .ok em{flex:none;padding:1cqh 2.2cqh;border-radius:99px;background:var(--tea);color:var(--wht);font:700 max(11px,3.2cqh)/1.2 var(--txt);font-style:normal}
+.js .ia2:not(.on) .ed{opacity:0;transform:translateY(12%) rotate(4deg)}
+.pl3{list-style:none;margin:0;padding:0;display:grid;gap:calc(1.6*var(--u))}
+.pl3 li{display:grid;grid-template-columns:calc(30*var(--u)) minmax(0,1fr);gap:calc(3*var(--u));align-items:baseline;border-top:1.5px solid color-mix(in oklab,var(--wht) 40%,transparent);padding-top:calc(1.6*var(--u));font-size:var(--f4);line-height:1.3}
+.pl3 strong{font:800 var(--f3)/1.1 var(--dsp);color:var(--lem)}
+</style>
+<section class="cd ge ia2" data-t="11" data-tone="dark" aria-label="IA no desenvolvimento">
+<div class="fig iaf" aria-hidden="true"><div class="ed"><div class="bar"><i></i><i></i><i></i><span>proposta-tecnica.md</span></div><div class="bd"><div class="l"><em>1</em><i style="width:52%;--c:#3f8a8f"></i></div><div class="l"><em>2</em><i style="width:74%"></i></div><div class="ai"><b class="tag">sugestão da IA</b><div class="l"><em>3</em><i style="width:66%;--c:var(--lem)"></i></div><div class="l"><em>4</em><i style="width:44%;--c:var(--lem)"></i></div><div class="l"><em>5</em><i style="width:58%;--c:var(--lem)"></i></div></div><div class="l"><em>6</em><i style="width:38%"></i></div></div><div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0b5d63"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Revisão humana</b><small>antes de ir ao ar</small></span><em>Aprovado</em></div></div></div>
+<h2 class="rv">IA integrada ao processo de desenvolvimento</h2>
+<ul class="pl3">
+<li class="rv" style="--d:150"><strong>Padronizada</strong><span>O mesmo fluxo em todas as squads, do pedido à publicação, em procedimento oficial.</span></li>
+<li class="rv" style="--d:250"><strong>Consciente</strong><span>A IA apoia cada etapa, e as pessoas aprovam, revisam, testam e respondem pelo que vai ao ar.</span></li>
+<li class="rv" style="--d:350"><strong>Mais eficiente</strong><span>Entregas mais ágeis e com mais qualidade, com proposta, código e testes documentados.</span></li>
+</ul>
+</section>
+
+<style>
+.dg{display:grid;place-content:center}
+.dg>div{display:grid;grid-template-columns:repeat(var(--c,30),var(--s,9px))}
+.dg .un{height:var(--s,9px);border:1px solid var(--lem);border-radius:3px;background:var(--blk)}
+.dg .b{background:var(--ult)}
+.dg .c{background:var(--ver)}
+.dg .d{background:transparent;box-shadow:inset 0 0 0 1.2px var(--blk)}
+.js .c19:not(.on) .dg .un{opacity:0;transform:scale(.3)}
+</style>
+<section class="cd gl c19" data-t="10" data-tone="light" aria-label="Dados">
+<h2>Dados</h2>
+<div><b class="hero rv" data-n="709">709</b><p class="rv" style="--d:150;margin-top:calc(2.6*var(--u))">pedidos de relatórios, painéis e dados atendidos. Metade veio de uma área só: Performance, com 356.</p></div>
+<div class="fig dg" id="dg" data-fit="grid" data-k="709" style="--st:1.4ms" role="img" aria-label="709 blocos: 350 relatórios, 233 painéis, 70 de estrutura de dados e os demais"></div>
+<div class="key sm"><span><i style="--c:var(--blk)"></i>350 relatórios</span><span><i style="--c:var(--ult)"></i>233 painéis</span><span><i style="--c:var(--ver)"></i>70 de estrutura de dados</span><span><i style="--c:transparent;--o:var(--blk)"></i>demais</span></div>
+</section>
+
+<style>
+.med{display:flex;flex-direction:column;justify-content:space-evenly}
+.med .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(3.4*var(--u));align-items:end}
+.slab::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(4*var(--u));background:var(--tp);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+.slab{position:relative;display:block;justify-self:center;width:var(--w);height:calc(15*var(--u));border-radius:calc(2*var(--u));background:linear-gradient(180deg,var(--a),var(--b));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 calc(-2.6*var(--u)) 0 rgba(0,0,0,.16),inset 0 0 0 1px rgba(0,0,0,.12),6px 8px 0 rgba(20,20,20,.12);transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .3s;transition-delay:calc(var(--i)*220ms)}
+.med strong{display:block;font:800 var(--f2)/1 var(--dsp)}
+.med span{display:block;font-size:var(--f4);line-height:1.3;margin-top:3px}
+.js .c20:not(.on) .slab{opacity:0;transform:translateY(-70px)}
+</style>
+<section class="cd gw c20" data-t="10" data-tone="light" aria-label="Base única de dados">
+<h2 class="rv">Os dados da empresa numa base única</h2>
+<div class="fig med">
+<div class="row"><i class="slab" style="--w:70%;--a:#f8d35a;--b:#dcaa1c;--tp:#ffe796;--i:2"></i><div><strong>Ouro</strong><span>pronto para análise e painéis</span></div></div>
+<div class="row"><i class="slab" style="--w:85%;--a:#eef0f3;--b:#bfc5ce;--tp:#f9fafb;--i:1"></i><div><strong>Prata</strong><span>tratado e padronizado</span></div></div>
+<div class="row"><i class="slab" style="--w:100%;--a:#dc9763;--b:#ad6430;--tp:#ecb994;--i:0"></i><div><strong>Bronze</strong><span>bruto, como chega da origem</span></div></div>
+</div>
+<p class="rv" style="--d:300">Leads do Salesforce, carteira e faturamento passam a ficar numa base organizada em camadas, do dado bruto ao dado pronto para análise.</p>
+<p class="sm">Quatro funcionalidades entregues em novembro.</p>
+</section>
+
+<style>
+.o1 .tl{--mw:14;--dot:var(--blk)}
+</style>
+<section class="cd gr o1" data-t="14" data-tone="light" aria-label="Operações e Serviços de TI mês a mês">
+<h2>Operações e Serviços de TI, mês a mês</h2>
+<p class="rv">A área que cuida de computadores, rede, telefonia, atendimento e segurança.</p>
+<ol class="fig tl">
+<li class="rv" style="--d:150"><b>jan/fev</b><span>GLPI: um canal só para pedidos de TI e controle dos equipamentos</span></li>
+<li class="rv" style="--d:200"><b>mar/abr</b><span>13 controles de segurança do padrão internacional CIS</span></li>
+<li class="rv" style="--d:250"><b>1º sem</b><span>Nova sede da Universo AGV e computadores novos na Assistência 24h</span></li>
+<li class="rv" style="--d:300"><b>abr/jun</b><span>Diagnóstico da área, plano de 18 meses e nova estrutura em três equipes</span></li>
+<li class="rv" style="--d:350"><b>jul</b><span>Nova URA do 0800 e computadores novos nas áreas financeiras</span></li>
+<li class="rv" style="--d:400"><b>set</b><span>Telefonia e Contact Center numa plataforma nova, em 16 áreas</span></li>
+<li class="rv" style="--d:450"><b>out</b><span>URA do Suporte de TI, Contact Center integrado ao Evex e equipamentos da nova rede Wi-Fi comprados</span></li>
+<li class="rv" style="--d:500"><b>nov</b><span>Proteção 24 horas nos computadores e acessos aos sistemas críticos centralizados</span></li>
+<li class="rv" style="--d:550"><b>dez</b><span>Troca de computadores chega a Tecnologia, AGV e Tato</span></li>
+</ol>
+</section>
+
+<style>
+.pc{display:grid;place-content:center}
+.pc>div{display:grid;grid-template-columns:repeat(var(--c,30),var(--s,10px))}
+.pc .un{height:var(--s,10px);border:1px solid var(--blk);border-radius:2px;background:var(--wht)}
+.pc::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;border-radius:2px;background:var(--ver);opacity:0}
+.js .o2.on .pc::after{animation:scan 2.4s 1.2s ease-in-out both}
+@keyframes scan{0%{left:0;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.js .o2:not(.on) .pc .un{opacity:0;transform:scale(.3)}
+</style>
+<section class="cd gk o2" data-t="12" data-tone="dark" aria-label="Segurança dos computadores">
+<h2 class="rv">650 computadores protegidos 24 horas por dia</h2>
+<div class="fig pc" id="pc" data-fit="grid" data-k="650" style="--st:1.2ms" role="img" aria-label="650 blocos, um por computador protegido"></div>
+<dl class="ab">
+<div class="rv" style="--d:200"><dt>Antes</dt><dd>não havia monitoramento contínuo nem resposta formal a incidentes de segurança.</dd></div>
+<div class="rv" style="--d:350"><dt>Agora</dt><dd>uma plataforma vigia os computadores o tempo todo, responde a ameaças, evita vazamento de dados e treina as pessoas com simulações de golpe por e-mail.</dd></div>
+</dl>
+</section>
+
+<style>
+.tel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:calc(3*var(--u));align-items:center}
+.hs{display:grid;justify-items:center;gap:10px;text-align:center}
+.hs svg{width:100%;max-width:200px;aspect-ratio:1}
+.hs b{font:800 var(--f3)/1.1 var(--dsp)}
+.bb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(2.8*var(--u))}
+.bb li{position:relative;padding:calc(2.8*var(--u)) calc(3.4*var(--u));border-radius:calc(3*var(--u)) calc(3*var(--u)) calc(3*var(--u)) 4px;background:var(--ros);font-size:var(--f4);line-height:1.25;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .3s;transition-delay:calc(300ms + var(--i)*160ms)}
+.bb li::before{content:"";position:absolute;left:-9px;bottom:0;border:solid transparent;border-width:0 10px 10px 0;border-right-color:var(--ros)}
+.bb b{display:block;margin-bottom:2px;font:800 clamp(16px,calc(5*var(--u)),24px)/1.1 var(--dsp)}
+.js .o3:not(.on) .bb li{opacity:0;transform:translateX(-16px) scale(.9)}
+.js .o3:not(.on) .hs svg{transform:rotate(-30deg) scale(.8);opacity:0}
+.hs svg{transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .4s}
+</style>
+<section class="cd gw o3" data-t="12" data-tone="light" aria-label="Telefonia e URAs">
+<h2 class="rv">Telefonia nova em 16 áreas</h2>
+<div class="fig tel" role="img" aria-label="Nova URA dos 0800: Assistência 24 Horas com novas subopções, Rastreamento com direcionamento por estado, pesquisa de satisfação nas filas do Rastreamento e nova opção na URA AGV"><div class="hs"><svg viewBox="-1 -1 26 26" aria-hidden="true"><path fill="#141414" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/><path d="M15 6.2a2.8 2.8 0 0 1 2.8 2.8M15 2.4a6.6 6.6 0 0 1 6.6 6.6" fill="none" stroke="#ff4a1c" stroke-width="1.7" stroke-linecap="round"/></svg><b>Nova URA dos 0800</b></div><ul class="bb"><li style="--i:0"><b>Assistência 24 Horas</b>com novas subopções</li><li style="--i:1"><b>Rastreamento</b>com direcionamento por estado</li><li style="--i:2"><b>Pesquisa de satisfação</b>nas filas do Rastreamento</li><li style="--i:3"><b>URA AGV</b>com nova opção</li></ul></div>
+<dl class="ab">
+<div class="rv" style="--d:400"><dt>Antes</dt><dd>uma plataforma antiga, dependente de customizações, sustentando o 0800, canal emergencial do associado.</dd></div>
+<div class="rv" style="--d:550"><dt>Agora</dt><dd>telefonia e Contact Center mais estáveis, escaláveis e com recursos nativos, com as 16 áreas migradas em duas semanas.</dd></div>
+</dl>
+<p class="sm">A nova URA do 0800 foi reorganizada em julho para levar o associado mais rápido ao atendimento certo.</p>
+</section>
+
+<section class="cd gr o4" data-t="14" data-tone="light" aria-label="Mais entregas de Operações e Serviços de TI">
+<h2 class="rv">Mais entregas que fizeram diferença</h2>
+<ul class="fig mx">
+<li class="rv" style="--d:100"><strong>Suporte de TI organizado</strong>97 pedidos atendidos desde setembro, cada um com fluxo e acompanhamento.</li>
+<li class="rv" style="--d:160"><strong>Catálogo de serviços revisado</strong>Mais claro para quem pede e com mais áreas atendidas pelo mesmo canal.</li>
+<li class="rv" style="--d:220"><strong>Internet sem queda</strong>Troca automática entre os três links quando um deles falha.</li>
+<li class="rv" style="--d:280"><strong>Problemas vistos antes</strong>Servidores, rede e sistemas monitorados para agir antes de a falha chegar às áreas.</li>
+<li class="rv" style="--d:340"><strong>Incidentes com processo</strong>Gestão revisada, formalizada em norma e com os times treinados.</li>
+<li class="rv" style="--d:400"><strong>SharePoint reorganizado</strong>Arquivos das empresas do grupo mais fáceis de achar.</li>
+<li class="rv" style="--d:460"><strong>Salas de reunião no Outlook</strong>Reserva das salas direto pelo calendário.</li>
+</ul>
+</section>
+
+<style>
+.c23 .big{display:flex;flex-direction:column;justify-content:space-evenly}
+.c23 .hero{font-size:calc(34*var(--u))}
+.c23 .hot{color:var(--ver)}
+.c23 .big p{margin-top:calc(2.6*var(--u))}
+</style>
+<section class="cd gk c23" data-t="10" data-tone="dark" aria-label="Incidentes e mudanças">
+<h2 class="rv">E a operação não parou</h2>
+<div class="fig big">
+<div class="rv" style="--d:150"><b class="hero hot" data-n="6367">6.367</b><p>incidentes resolvidos, quase 19 por dia. Incidente é uma falha nos sistemas que precisa de correção rápida.</p></div>
+<div class="rv" style="--d:350"><b class="hero" data-n="221">221</b><p>mudanças colocadas no ar nos sistemas, mais de quatro por semana. Cada atualização, correção ou recurso novo foi planejado, registrado e aprovado antes de chegar a quem usa.</p></div>
+</div>
+</section>
+
+<style>
+.mp{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:space-between}
+.mp li{display:grid;grid-template-columns:calc(8*var(--u)) minmax(0,1fr);column-gap:calc(2.6*var(--u));align-items:baseline;border-top:1.5px solid color-mix(in oklab,var(--wht) 55%,transparent);padding-top:calc(1.3*var(--u));font-size:var(--f4);line-height:1.3}
+.mp b{font:900 var(--f2)/.9 var(--dsp)}
+</style>
+<section class="cd gu c24" data-t="12" data-tone="dark" aria-label="Reta final do ano">
+<h2>Na reta final do ano</h2>
+<div class="duo"><b class="hero rv" data-n="11">11</b><p class="rv" style="--d:150">funcionalidades entregues em novembro e dezembro.</p></div>
+<ul class="fig mp">
+<li class="rv" style="--d:250"><b>4</b><span><strong>Nova precificação por produto:</strong> preço, regras, franquias e adaptação do usuário</span></li>
+<li class="rv" style="--d:320"><b>2</b><span><strong>Frotas:</strong> adesão e análise cadastral</span></li>
+<li class="rv" style="--d:390"><b>1</b><span>Pix na adesão da venda direta</span></li>
+<li class="rv" style="--d:460"><b>1</b><span>Novo faturamento da Tato</span></li>
+<li class="rv" style="--d:530"><b>1</b><span>Distrato nos termos de expansão</span></li>
+<li class="rv" style="--d:600"><b>1</b><span>Formulário na CAT com o checklist identificado automaticamente</span></li>
+<li class="rv" style="--d:670"><b>1</b><span>Revisão das mensagens automáticas enviadas aos associados</span></li>
+</ul>
+</section>
+
+<style>
+.rc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(3.4*var(--u)) calc(2.6*var(--u));align-content:space-evenly}
+.rc>div{border-top:1.5px solid var(--blk);padding-top:calc(1.4*var(--u))}
+.rc b{display:block;font:900 var(--f2)/1 var(--dsp)}
+.rc span{display:block;margin-top:3px;font-size:var(--f4);line-height:1.22}
+.again{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--blk);color:var(--wht);font:600 16px/1 var(--txt);cursor:pointer}
+.again:focus-visible{outline:3px solid var(--blk);outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.again.ghost{background:none;color:var(--blk);box-shadow:inset 0 0 0 2px var(--blk)}
+.c25 .foot{margin:0;font-size:11px;line-height:1.3;opacity:.7}
+</style>
+<section class="cd gv c25" data-t="0" data-tone="light" aria-label="Resumo do ano">
+<h2 class="rv">Esse foi o 2026 da Tecnologia</h2>
+<div class="fig rc">
+<div class="rv" style="--d:100"><b data-n="21">21</b><span>iniciativas</span></div>
+<div class="rv" style="--d:160"><b data-n="134">134</b><span>funcionalidades</span></div>
+<div class="rv" style="--d:280"><b data-n="709">709</b><span>pedidos de dados</span></div>
+<div class="rv" style="--d:340"><b data-n="75">75</b><span>entregas de Governança de TI</span></div>
+<div class="rv" style="--d:400"><b data-n="650">650</b><span>computadores protegidos 24h</span></div>
+<div class="rv" style="--d:460"><b data-n="16">16</b><span>áreas na nova telefonia</span></div>
+<div class="rv" style="--d:520"><b data-n="6367">6.367</b><span>incidentes resolvidos</span></div>
+<div class="rv" style="--d:580"><b data-n="221">221</b><span>mudanças nos sistemas, todas aprovadas</span></div>
+</div>
+<p class="rv" style="--d:700">Obrigado a cada pessoa que fez isso acontecer.</p>
+<div class="acts rv" style="--d:800"><button class="again" id="again"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Ver de novo</button><button class="again ghost" id="share2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartilhar</button></div>
+<p class="foot">Números de 1º de janeiro a 7 de dezembro de 2026.</p>
+</section>
+
+</div>
+<style>
+.shr{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:rgba(20,20,20,.55)}
+.shr[hidden]{display:none}
+.shr .box{position:relative;width:min(100%,340px);display:grid;justify-items:center;gap:14px;padding:26px 22px 22px;border-radius:20px;background:var(--wht);color:var(--blk);text-align:center}
+.shr b{font:800 26px/1.05 var(--dsp)}
+.shr .qr{width:200px;height:200px}
+.shr .qr svg{width:100%;height:100%;display:block}
+.shr input{width:100%;font:14px/1.3 var(--txt);padding:10px 12px;border-radius:10px;border:1.5px solid #d6d8de;color:var(--blk);background:#f6f7f9}
+.shr .again{justify-self:stretch;justify-content:center}
+.shr .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--blk);cursor:pointer;display:grid;place-items:center}
+.shr .x:focus-visible,.shr input:focus-visible{outline:3px solid var(--ult);outline-offset:2px}
+.shr p{margin:0;font-size:13px;min-height:1.3em}
+</style>
+<div class="shr" id="shr" hidden role="dialog" aria-modal="true" aria-labelledby="shrT"><div class="box"><button class="x" id="shrX" aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="shrT">Compartilhe a retrospectiva</b><div class="qr" id="qr" role="img" aria-label="QR code com o link da retrospectiva"></div><input id="shrL" readonly aria-label="Link da retrospectiva"><button class="again" id="cp">Copiar link</button><p id="cpMsg" aria-live="polite"></p></div></div>
+</div>
+<button class="side" id="next" aria-label="Próximo card"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+try{
+const ph=$('#ph'),tr=$('#tr'),cards=$$('#tr .cd'),bars=$('#bars'),pb=$('#pb');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>n.toLocaleString('pt-BR');
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const unit=(i,c='',x='')=>`<i class="un ${c}" style="--i:${i}${x}"></i>`;
+
+const M=[22,7,5,6,20,7,5,5,10,31,31,6],ML=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MS=[1,32,60,91,121,152,182,213,244,274,305,335];
+const DG=[[350,''],[233,'b'],[70,'c'],[56,'d']];
+const GD=[21,21,21,22,23,23,23,23,28,28,29,30,33,35,35,35,35,40,40,41,42,42,44,49,54,54,54,54,56,56,58,64,65,68,69,69,70,70,71,71,75,76,76,76,77,79,86,86,91,91,103,105,105,107,110,112,113,114,114,117,120,127,127,141,145,149,153,154,159,163,163,163,170,175,189,210,217,217,224,224,224,231,252,252,268,273,273,282,287,287,287,287,287,287,294,296,296,296,296,296,296,302,322,322,322,322,322,322,322,322,322,329,329,336,336,336];
+
+$('#waf').innerHTML='<div>'+rep(155,i=>unit(i,i<21?'ep':''))+'</div>';
+let k=0;
+$('#mon').innerHTML=M.map((v,m)=>`<div class="col ${m==9||m==10?'pk':m==8?'hi':''}"><span class="mv">${v}</span><div class="ms">${rep(v,()=>unit(k++))}</div><span class="ml" data-l="${ML[m]}">${ML[m]}</span></div>`).join('')+'<div class="brk">set a nov: 46%</div>';
+let q=0;
+$('#dg').innerHTML='<div>'+DG.map(([n,c])=>rep(n,()=>unit(q++,c))).join('')+'</div>';
+$('#ug').innerHTML='<div>'+rep(126,i=>unit(i))+'</div>';
+$('#pc').innerHTML='<div>'+rep(650,i=>unit(i))+'</div>';
+
+const draw={
+  waf(el,W,H){el.style.setProperty('--s',Math.max(4,Math.floor((Math.min(W,H)-33)/12))+'px')},
+  mon(el,W,H){
+    const col=el.querySelector('.col'),a=col.querySelector('.mv').offsetHeight,b=col.querySelector('.ml').offsetHeight;
+    el.style.setProperty('--uh',Math.max(2,(col.clientHeight-a-b-8-60)/31).toFixed(2)+'px');
+    const sm=W/12<30;el.querySelectorAll('.ml').forEach(e=>e.textContent=sm?e.dataset.l[0]:e.dataset.l);
+  },
+  grid(el,W,H){
+    const n=+el.dataset.k;let bs=0,bc=10;
+    for(let c=4;c<=70;c++){const s=Math.min(W/c,H/Math.ceil(n/c));if(s>bs){bs=s;bc=c}}
+    el.style.setProperty('--c',bc);el.style.setProperty('--s',Math.floor(bs)+'px');
+  },
+  bc(el,W,H){
+    const m=new Map();GD.forEach(d=>m.set(d,(m.get(d)||0)+1));
+    const s=H/Math.max(...m.values());let i=0,out='';
+    for(const [d,c] of m)for(let j=0;j<c;j++)out+=unit(i++,'',`;left:${((d-1)/365*100).toFixed(2)}%;bottom:${(j*s).toFixed(1)}px;height:${Math.max(2,s-1.5).toFixed(1)}px`);
+    el.innerHTML=out+MS.map((d,i)=>`<span class="mm" style="left:${((d+14)/365*100).toFixed(2)}%">${ML[i][0].toUpperCase()}</span>`).join('');
+  }
+};
+const fit=new ResizeObserver(es=>{for(const e of es){const n=e.target,W=n.clientWidth,H=n.clientHeight;if(W&&H)draw[n.dataset.fit](n,W,H)}});
+$$('[data-fit]').forEach(n=>fit.observe(n));
+
+bars.innerHTML=rep(cards.length,()=>'<span><b></b></span>');
+const fills=[...bars.querySelectorAll('b')];
+const ICON={pause:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>',play:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8z"/></svg>'};
+let cur=-1,playing=!rm,held=false,adv=false,el=0,t0=performance.now(),deb=0,fb=0,ht=0,long=false;
+
+function count(c){
+  c.querySelectorAll('[data-n]').forEach(e=>{
+    const n=+e.dataset.n,sf=e.dataset.s||'';
+    if(rm||n<10){e.textContent=fmt(n)+sf;return}
+    const s=performance.now(),d=1400;
+    const st=t=>{const p=Math.min(1,(t-s)/d);e.textContent=fmt(Math.round(n*(1-Math.pow(1-p,3))))+sf;if(p<1&&c.classList.contains('on'))requestAnimationFrame(st);else e.textContent=fmt(n)+sf};
+    e.textContent='0'+sf;requestAnimationFrame(st);
+  });
+}
+function setActive(i){
+  if(i===cur||i<0||i>=cards.length)return;
+  cur=i;adv=false;el=0;
+  cards.forEach((c,j)=>{c.classList.toggle('on',j===i);c.inert=j!==i});
+  fills.forEach((f,j)=>f.style.setProperty('--p',j<i?1:0));
+  const c=cards[i];
+  ph.dataset.tone=c.dataset.tone;
+  document.body.style.setProperty('--cc',getComputedStyle(c).backgroundColor);
+  count(c);
+}
+const sync=()=>setActive(Math.round(tr.scrollLeft/tr.clientWidth));
+function go(i,smooth=true){
+  i=Math.max(0,Math.min(cards.length-1,i));
+  if(i===cur)return;
+  const sm=smooth&&!rm;
+  tr.scrollTo({left:i*tr.clientWidth,behavior:sm?'smooth':'auto'});
+  clearTimeout(fb);fb=setTimeout(()=>{if(cur!==i){tr.scrollLeft=i*tr.clientWidth;setActive(i)}},sm?1100:60);
+}
+function setPlay(v){playing=v;pb.innerHTML=v?ICON.pause:ICON.play;pb.setAttribute('aria-label',v?'Pausar':'Continuar')}
+function tick(t){
+  requestAnimationFrame(tick);
+  const dt=Math.min(t-t0,100);t0=t;
+  const c=cards[cur];if(!c)return;
+  const d=+c.dataset.t*1000;
+  if(!d){fills[cur].style.setProperty('--p',1);return}
+  if(playing&&!held&&!adv)el+=dt;
+  const p=Math.min(1,el/d);fills[cur].style.setProperty('--p',p);
+  if(p>=1&&!adv){adv=true;go(cur+1)}
+}
+
+tr.addEventListener('scroll',()=>{clearTimeout(deb);deb=setTimeout(sync,90)},{passive:true});
+tr.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;long=false;clearTimeout(ht);ht=setTimeout(()=>{held=true;long=true},220)});
+['pointerup','pointercancel','pointerleave'].forEach(v=>tr.addEventListener(v,()=>{clearTimeout(ht);held=false}));
+tr.addEventListener('click',e=>{if(e.target.closest('button,a'))return;if(long){long=false;return}const r=tr.getBoundingClientRect();go(e.clientX-r.left<r.width*.3?cur-1:cur+1)});
+$('#prev').addEventListener('click',()=>go(cur-1));
+$('#hprev').addEventListener('click',()=>go(cur-1));
+$('#next').addEventListener('click',()=>go(cur+1));
+$('#hnext').addEventListener('click',()=>go(cur+1));
+pb.addEventListener('click',()=>setPlay(!playing));
+$('#again').addEventListener('click',()=>{go(0,false);setPlay(true)});
+const LINK='https://claude.ai/artifact/NGRvGzeXpmENdu1VQ5SJ4B';
+const shr=$('#shr'),qrBox=$('#qr'),inp=$('#shrL'),msg=$('#cpMsg');let wasPlaying=false;
+inp.value=LINK;
+function openShare(){
+  wasPlaying=playing;setPlay(false);shr.hidden=false;msg.textContent='';
+  if(!qrBox.firstChild){try{const q=qrcode(0,'M');q.addData(LINK);q.make();qrBox.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){qrBox.hidden=true}}
+  $('#cp').focus();
+}
+function closeShare(){shr.hidden=true;setPlay(wasPlaying)}
+$('#share').addEventListener('click',openShare);
+$('#share2').addEventListener('click',openShare);
+$('#shrX').addEventListener('click',closeShare);
+shr.addEventListener('click',e=>{if(e.target===shr)closeShare()});
+$('#cp').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(LINK);msg.textContent='Link copiado.'}
+  catch(e){inp.focus();inp.select();msg.textContent='Selecionei o link: é só copiar com Ctrl+C.'}
+});
+
+addEventListener('keydown',e=>{
+  if(!shr.hidden){if(e.key==='Escape')closeShare();return}
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const key=e.key;
+  if(key==='ArrowRight'||key==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(key==='ArrowLeft'||key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(key==='Home'){e.preventDefault();go(0)}
+  else if(key==='End'){e.preventDefault();go(cards.length-1)}
+  else if((key===' '||key==='k')&&!e.target.closest('button')){e.preventDefault();setPlay(!playing)}
+});
+const keep=new ResizeObserver(()=>{if(cur>=0)tr.scrollLeft=cur*tr.clientWidth});
+keep.observe(tr);
+
+setPlay(playing);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{setActive(0);requestAnimationFrame(tick)}));
+}catch(err){document.documentElement.classList.remove('js');console.error(err)}
+}
+</script>
+</body>
+</html>
