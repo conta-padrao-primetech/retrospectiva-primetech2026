@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Retrospectiva Tecnologia 2026</title>
-<meta name="claude:search" content="Retrospectiva anual da Tecnologia em 2026 para toda a empresa, contada em stories que avançam sozinhos, no estilo dos resumos de fim de ano dos apps de música. A pessoa toca nas laterais, desliza ou usa as setas para passar por 29 cards com iniciativas, funcionalidades e as principais melhorias em soluções para o negócio, processos de tecnologia, dados, infraestrutura e suporte, com o antes e o agora de cada uma, e pode compartilhar o link por QR code. Pôsteres em cores chapadas, números grandes e ilustrações de apps, boletos, contratos e painéis.">
+<meta name="claude:search" content="Retrospectiva anual da Tecnologia em 2026 para toda a empresa, contada em stories que avançam sozinhos, no estilo dos resumos de fim de ano dos apps de música. A pessoa toca nas laterais, desliza ou usa as setas para passar por 30 cards com iniciativas, funcionalidades e as principais melhorias em soluções para o negócio, processos de tecnologia, dados, infraestrutura e suporte, com o antes e o agora de cada uma, e pode compartilhar o link por QR code. Pôsteres em cores chapadas, números grandes e ilustrações de apps, boletos, contratos e painéis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;800;900&family=Space+Grotesk:wght@700&display=swap">
@@ -418,6 +418,53 @@ h1,h2,p,ul,ol,dl{margin:0}
 <li class="rv" style="--d:460">Qualidade e uso acompanhados de perto</li>
 </ul>
 <p class="sm">7 funcionalidades entregues em novembro.</p>
+</section>
+
+<style>
+.sfw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqh;container-type:size}
+.sfh{display:flex;align-items:center;gap:3cqw;width:min(94cqw,118cqh)}
+.sfh span{flex:1;text-align:center;padding:2.4cqh 1cqw;border-radius:2.6cqh;font:800 max(16px,7cqh)/1 var(--dsp)}
+.sfh .lf{background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);text-decoration:line-through;text-decoration-thickness:2px}
+.sfh .sf{background:var(--ult);color:var(--wht)}
+.sfh i{flex:none;font:900 max(20px,9cqh)/1 var(--dsp);font-style:normal;color:var(--lem)}
+.sfx{position:relative;width:min(94cqw,118cqh);aspect-ratio:1.45;border-radius:3.4cqh;background:#f4f6fb;color:var(--blk);overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.sfx .bar{display:flex;align-items:center;gap:1.6cqh;height:13%;padding:0 3.5cqh;background:var(--ult);color:var(--wht);font:800 max(13px,5.2cqh)/1 var(--dsp)}
+.sfx .bar i{width:3.4cqh;height:3.4cqh;border-radius:50%;background:var(--lem)}
+.sfx .bar em{margin-left:auto;font:600 max(10px,3cqh)/1 var(--txt);font-style:normal;opacity:.8}
+.sfx .cols{position:absolute;left:3cqh;right:3cqh;top:17%;bottom:4cqh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqh}
+.sfx .col{border-radius:2.4cqh;background:#e6eaf3;padding:2cqh 1.6cqh}
+.sfx .col b{display:block;font:700 max(10px,3.2cqh)/1 var(--txt);color:#5b6472;text-transform:uppercase;letter-spacing:.04em}
+.sfx .lc{position:absolute;top:calc(17% + 8.5cqh);left:3cqh;width:calc((100% - 6cqh - 4.8cqh)/3);padding:0 1.6cqh}
+.sfx .lc span{display:block;height:9cqh;border-radius:1.8cqh;background:var(--wht);box-shadow:0 2px 6px rgba(20,30,80,.12);position:relative}
+.sfx .lc span::before{content:"";position:absolute;left:1.8cqh;top:2cqh;width:55%;height:1.8cqh;border-radius:1cqh;background:#c9d0e0}
+.sfx .lc span::after{content:"";position:absolute;left:1.8cqh;bottom:2cqh;width:35%;height:1.6cqh;border-radius:1cqh;background:var(--c,var(--ult))}
+.sfx .k1{--y:0;--c:var(--ult)}.sfx .k2{--y:1;--c:var(--ver)}.sfx .k3{--y:2;--c:var(--tea)}.sfx .k4{--y:3;--c:var(--ult)}
+.sfx .lc{transform:translate(0,calc(var(--y)*12cqh))}
+.sfc.on .sfx .k1{animation:sfmv 6s cubic-bezier(.6,0,.3,1) .6s infinite}
+.sfc.on .sfx .k2{animation:sfmv 6s cubic-bezier(.6,0,.3,1) 2.1s infinite}
+.sfc.on .sfx .k3{animation:sfmv 6s cubic-bezier(.6,0,.3,1) 3.6s infinite}
+@keyframes sfmv{0%,12%{transform:translate(0,calc(var(--y)*12cqh))}28%,45%{transform:translate(calc(100% + 2.4cqh),calc(var(--y)*12cqh))}61%,100%{transform:translate(calc(200% + 4.8cqh),calc(var(--y)*12cqh))}}
+.sfx .tst{position:absolute;right:4cqh;bottom:5cqh;padding:1.6cqh 2.4cqh;border-radius:2cqh;background:var(--blk);color:var(--wht);font:700 max(10px,3.2cqh)/1.1 var(--txt);display:flex;align-items:center;gap:1.4cqh;opacity:0;transform:translateY(-30%)}
+.sfx .tst::before{content:"";width:2.4cqh;height:2.4cqh;border-radius:50%;background:var(--lem)}
+.sfc.on .sfx .tst{animation:sftst 6s ease .2s infinite}
+@keyframes sftst{0%{opacity:0;transform:translateY(-30%)}6%,20%{opacity:1;transform:none}28%,100%{opacity:0;transform:translateY(-30%)}}
+@media (prefers-reduced-motion:reduce){.sfc.on .sfx .lc,.sfc.on .sfx .tst{animation:none}}
+</style>
+<section class="cd gk sfc" data-t="12" data-tone="dark" aria-label="Do LeadFlow para o Salesforce">
+<div class="fig sfw" aria-hidden="true"><div class="sfh"><span class="lf">LeadFlow</span><i>→</i><span class="sf">Salesforce</span></div><div class="sfx">
+<div class="bar"><i></i>Salesforce<em>Funil de vendas</em></div>
+<div class="cols"><div class="col"><b>Lead</b></div><div class="col"><b>Cotação</b></div><div class="col"><b>Adesão</b></div></div>
+<div class="lc k1"><span></span></div><div class="lc k2"><span></span></div><div class="lc k3"><span></span></div>
+<div class="tst">Lead novo</div>
+</div></div>
+<h2 class="rv">Do LeadFlow para o Salesforce</h2>
+<ul class="ls">
+<li class="rv" style="--d:150">Leads, cotação e adesão no mesmo sistema</li>
+<li class="rv" style="--d:220">Boleto com PIX e pagamento no cartão gerados pelo portal</li>
+<li class="rv" style="--d:290">Funciona no celular: o consultor atende de qualquer lugar</li>
+<li class="rv" style="--d:360">Aviso de lead novo e visão do supervisor</li>
+<li class="rv" style="--d:430">MG.70 inteira no Salesforce desde 10/12; próximo passo, as demais regionais digitais e o LeadFlow desligado em janeiro de 2027</li>
+</ul>
 </section>
 
 <section class="cd gu c15" data-t="14" data-tone="dark" aria-label="Mais soluções para o negócio">
